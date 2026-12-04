@@ -21,3 +21,4 @@ $wgPluggableAuth_Config[] = [
 	]
 ]
 ```
+did not ever need this
