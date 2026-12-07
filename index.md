@@ -6,7 +6,7 @@ This is an archive of the original Hack Club wiki located at [hackclub.wiki](htt
 ## Archived Pages
 1. [Welcome](archived-articles/markdownified/welcome.md)
 2. [Confessions](archived-articles/markdownified/2024_Hack_Club_Confessions_Controversy.md)
-3. [List of YSWS](archived-articles/markdownified/2024_Hack_Club_Confessions_Controversy.md)
+3. [List of YSWS](archived-articles/markdownified/list_of_ysws.md)
 4. [List of Community Teams](archived-articles/markdownified/list_of_community_teams.md)
 5. [Nest](archived-articles/markdownified/nest.md)
 6. [List of Hackathons](archived-articles/markdownified/list_of_hackathons.md)
