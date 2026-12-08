@@ -1,3 +1,30 @@
+# MediaWiki Hackatime
+> ![WARNING]
+> This extension is currently tested and should not be used for Hackatime hours!
+
+A Hackatime extension for Mediawiki. Intended to measures time in the code editors (CSS, Templatestyles, Lua, AbuseFilter) on top of article editing time anywhere on a wiki. 
+In the future, I intent to find a way to accurately count time writing wiki pages with advanced markup (HTML).
+
+## How to install
+cloning a single subfolder apparently might be wrong
+```
+cd extensions
+git clone --no-checkout --depth-1 https://github.com/HEofOttoman/hackclub-wikiarchives.git
+cd hackclub-wikiarchives
+git sparse-checkout set mediawiki/extensions/MediaWikiHackatime
+git checkout
+```
+
+### old json
+```{
+    "name": "Mediawiki Hackatime",
+    "author": "Me",
+    "version": "0.0.0",
+    "description": "Hackatime to track your MediaWiki editing time."
+}
+```
+
+---
 This is a blank extension template. It doesn't really do anything on its own.
 It is intended to provide a boiler template for an actual MediaWiki extension.
 
@@ -21,12 +48,3 @@ To take advantage of this automation.
 
 Once set up, running `npm test` and `composer test` will run automated code checks.
 
-# MediaWiki Hackatime
-> ![INFO]
-> This extension has not been tested and should not be used for hackatime hours!
-
-A Hackatime extension for Mediawiki. Measures time in the editors (CSS, templatestyles, Scribunto,) and counts some time writing wiki pages with advanced markup (html).
-
-## How to install
-1. 1
-2. 2

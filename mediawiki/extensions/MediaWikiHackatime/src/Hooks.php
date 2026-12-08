@@ -22,3 +22,31 @@ class Hooks implements BeforePageDisplayHook {
 	}
 
 }
+
+class Hooks implements GetPreferencesHook {
+	// I will refer to https://www.mediawiki.org/wiki/Manual:Hooks/GetPreferences	
+	
+	public function onGetPreferences( $user, &$preferences ): void {
+		$extension_section = 'mediawikihackatime'; // must be lowercase
+		
+		$preferences_key = 'mediawikihackatime-apikey';
+		$preferences[$preferences_key] = [
+			'type' => 'text',
+			'label-message' => 'mediawikihackatime-apikey-label',
+			'section' => $extension_section
+		];
+
+		$preferences_key = 'mediawikihackatime-showstatsonprofile';
+		$preferences[$preferences_key] = [
+			'type' => 'toggle',
+			'label-message' => 'mediawikihackatime-showstatsonprofile-label',
+			'section' => $extension_section
+		];
+
+		// $config = $out->getConfig();
+		// if ( $config->get( )) {
+			
+		// }
+
+	}
+}

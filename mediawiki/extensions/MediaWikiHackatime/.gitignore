@@ -4,3 +4,5 @@
 .eslintcache
 /.stylelintcache
 .DS_Store
+
+/examples

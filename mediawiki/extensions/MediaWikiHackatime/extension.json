@@ -4,6 +4,7 @@
 		"HEofOttoman"
 	],
 	"url": "https://www.mediawiki.org/wiki/Special:MyLanguage/Extension:BoilerPlate",
+	"description": "Hackatime to track your MediaWiki editing time.",
 	"descriptionmsg": "boilerplate-desc",
 	"license-name": "GPL-2.0-or-later",
 	"type": "other",
@@ -13,7 +14,14 @@
 	"AutoloadNamespaces": {
 		"MediaWiki\\Extension\\BoilerPlate\\": "src/"
 	},
+	"AutoloadClasses": {
+		"MediaWikiHackatime":"src/Hooks.php"
+	},
 	"config": {
+		"HackatimeAPIKey": {
+			"description": "Your Hackatime API Key, alternatively your WakaTime instance API Key",
+			"value": ""
+		},
 		"BoilerPlateEnableFoo": {
 			"description": "Enable the Foo feature.",
 			"value": true
@@ -29,6 +37,7 @@
 		}
 	},
 	"Hooks": {
+		"GetPreferences":"BoilerPlateHooks",
 		"BeforePageDisplay": "BoilerPlateHooks"
 	},
 	"MessagesDirs": {
@@ -41,6 +50,19 @@
 			"localBasePath": "resources/ext.boilerPlate",
 			"remoteExtPath": "BoilerPlate/resources/ext.boilerPlate",
 			"dependencies": [],
+			"styles": [],
+			"packageFiles": [
+				"init.js"
+			],
+			"messages": []
+		},
+		"ext.hackatime": {
+			"localBasePath": "resources/ext.hackatime",
+			"remoteExtPath": "MediaWikiHackatime/resources/ext.hackatime",
+			"dependencies": [
+				"mediawiki.user",
+				"user.config"
+			],
 			"styles": [],
 			"packageFiles": [
 				"init.js"
