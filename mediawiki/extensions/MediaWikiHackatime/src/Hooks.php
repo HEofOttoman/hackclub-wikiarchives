@@ -5,7 +5,7 @@
  * @file
  */
 
-namespace MediaWiki\Extension\BoilerPlate;
+namespace MediaWiki\Extension\MediaWikiHackatime;
 
 use MediaWiki\Hook\BeforePageDisplayHook;
 use MediaWiki\Html\Html;

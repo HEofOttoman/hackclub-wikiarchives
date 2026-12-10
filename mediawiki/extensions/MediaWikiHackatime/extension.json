@@ -3,16 +3,16 @@
 	"author": [
 		"HEofOttoman"
 	],
-	"url": "https://www.mediawiki.org/wiki/Special:MyLanguage/Extension:BoilerPlate",
+	"url": "https://www.mediawiki.org/wiki/Special:MyLanguage/Extension:Hackatime",
 	"description": "Hackatime to track your MediaWiki editing time.",
-	"descriptionmsg": "boilerplate-desc",
+	"descriptionmsg": "hackatime-desc",
 	"license-name": "GPL-2.0-or-later",
 	"type": "other",
 	"requires": {
 		"MediaWiki": ">= 1.45.0"
 	},
 	"AutoloadNamespaces": {
-		"MediaWiki\\Extension\\BoilerPlate\\": "src/"
+		"MediaWiki\\Extension\\MediaWikiHackatime\\": "src/"
 	},
 	"AutoloadClasses": {
 		"MediaWikiHackatime":"src/Hooks.php"
@@ -22,10 +22,6 @@
 			"description": "Your Hackatime API Key, alternatively your WakaTime instance API Key",
 			"value": ""
 		},
-		"BoilerPlateEnableFoo": {
-			"description": "Enable the Foo feature.",
-			"value": true
-		},
 		"BoilerPlateVandalizeEachPage": {
 			"description": "Write 'BoilerPlate was here' on each page",
 			"value": false
@@ -34,6 +30,9 @@
 	"HookHandlers": {
 		"BoilerPlateHooks": {
 			"class": "MediaWiki\\Extension\\BoilerPlate\\Hooks"
+		},
+		"MediaWikiHackatimeHooks": {
+			"class": "MediaWiki\\Extension\\MediaWikiHackatime\\Hooks"
 		}
 	},
 	"Hooks": {
@@ -41,7 +40,7 @@
 		"BeforePageDisplay": "BoilerPlateHooks"
 	},
 	"MessagesDirs": {
-		"BoilerPlate": [
+		"MediaWikiHackatime": [
 			"i18n"
 		]
 	},

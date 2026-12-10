@@ -4,7 +4,7 @@
 			"HEofOttoman"
 		]
 	},
-	"boilerplate-desc": "This is an example extension",
+	"hackatime-desc": "This is a Hackatime/WakaTime extension for MediaWiki to count your editing time in a wiki.",
 	"prefs-mediawikihackatime": "MediaWiki Hackatime",
 	"mediawikihackatime-apikey-label": "Your Hackatime API key (starts tracking time)",
 	"mediawikihackatime-showstatsonprofile-label": "Show your hackatime stats on your profile?"
