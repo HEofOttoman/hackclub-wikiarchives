@@ -22,22 +22,19 @@
 			"description": "Your Hackatime API Key, alternatively your WakaTime instance API Key",
 			"value": ""
 		},
-		"BoilerPlateVandalizeEachPage": {
-			"description": "Write 'BoilerPlate was here' on each page",
-			"value": false
+		"HackatimeAPIEndpoint": {
+			"description": "The heartbeats endpoint of your Wakatime instance, by default being Hackatime. You might want to change this if aren't part of Hack Club",
+			"value": "https://hackatime.hackclub.com/api/v1/users/current/heartbeats"
 		}
 	},
 	"HookHandlers": {
-		"BoilerPlateHooks": {
-			"class": "MediaWiki\\Extension\\BoilerPlate\\Hooks"
-		},
 		"MediaWikiHackatimeHooks": {
 			"class": "MediaWiki\\Extension\\MediaWikiHackatime\\Hooks"
 		}
 	},
 	"Hooks": {
-		"GetPreferences":"BoilerPlateHooks",
-		"BeforePageDisplay": "BoilerPlateHooks"
+		"GetPreferences":"MediaWikiHackatimeHooks",
+		"BeforePageDisplay": "MediaWikiHackatimeHooks"
 	},
 	"MessagesDirs": {
 		"MediaWikiHackatime": [
@@ -45,16 +42,6 @@
 		]
 	},
 	"ResourceModules": {
-		"ext.boilerPlate": {
-			"localBasePath": "resources/ext.boilerPlate",
-			"remoteExtPath": "BoilerPlate/resources/ext.boilerPlate",
-			"dependencies": [],
-			"styles": [],
-			"packageFiles": [
-				"init.js"
-			],
-			"messages": []
-		},
 		"ext.hackatime": {
 			"localBasePath": "resources/ext.hackatime",
 			"remoteExtPath": "MediaWikiHackatime/resources/ext.hackatime",

@@ -1,9 +1,9 @@
 <?php
 
-namespace MediaWiki\Extension\BoilerPlate\Tests;
+namespace MediaWiki\Extension\MediaWikiHackatime\Tests;
 
 use MediaWiki\Config\HashConfig;
-use MediaWiki\Extension\BoilerPlate\Hooks;
+use MediaWiki\Extension\MediaWikiHackatime\Hooks;
 use MediaWiki\Output\OutputPage;
 use MediaWiki\Skin\Skin;
 use MediaWikiUnitTestCase;

@@ -14,11 +14,13 @@ class Hooks implements BeforePageDisplayHook {
 
 	/** @inheritDoc */
 	public function onBeforePageDisplay( $out, $skin ): void {
-		$config = $out->getConfig();
-		if ( $config->get( 'BoilerPlateVandalizeEachPage' ) ) {
-			$out->addModules( 'oojs-ui-core' );
-			$out->addHTML( Html::element( 'p', [], 'BoilerPlate was here' ) );
-		}
+
+		// $config = $out->getConfig();
+		// if ( $config->get( 'BoilerPlateVandalizeEachPage' ) ) {
+		// 	$out->addModules( 'oojs-ui-core' );
+		// 	$out->addHTML( Html::element( 'p', [], 'BoilerPlate was here' ) );
+		// }
+
 	}
 
 }
