@@ -14,16 +14,13 @@
 	"AutoloadNamespaces": {
 		"MediaWiki\\Extension\\MediaWikiHackatime\\": "src/"
 	},
-	"AutoloadClasses": {
-		"MediaWikiHackatime":"src/Hooks.php"
-	},
 	"config": {
 		"HackatimeAPIKey": {
 			"description": "Your Hackatime API Key, alternatively your WakaTime instance API Key",
 			"value": ""
 		},
 		"HackatimeAPIEndpoint": {
-			"description": "The heartbeats endpoint of your Wakatime instance, by default being Hackatime. You might want to change this if aren't part of Hack Club",
+			"description": "The heartbeats endpoint of your Wakatime instance, by default being Hackatime. You might want to change this if you aren't part of Hack Club",
 			"value": "https://hackatime.hackclub.com/api/v1/users/current/heartbeats"
 		}
 	},
@@ -47,7 +44,7 @@
 			"remoteExtPath": "MediaWikiHackatime/resources/ext.hackatime",
 			"dependencies": [
 				"mediawiki.user",
-				"user.config"
+				"user.options"
 			],
 			"styles": [],
 			"packageFiles": [

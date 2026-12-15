@@ -11,16 +11,16 @@ use MediaWiki\Hook\BeforePageDisplayHook;
 use MediaWiki\Html\Html;
 
 class Hooks implements BeforePageDisplayHook {
-
+//https://www.mediawiki.org/wiki/Manual:Hooks/BeforePageDisplay
 	/** @inheritDoc */
 	public function onBeforePageDisplay( $out, $skin ): void {
-
+		$action = $out->getRequest()->getVal( 'action', 'view' );
 		// $config = $out->getConfig();
 		// if ( $config->get( 'BoilerPlateVandalizeEachPage' ) ) {
 		// 	$out->addModules( 'oojs-ui-core' );
 		// 	$out->addHTML( Html::element( 'p', [], 'BoilerPlate was here' ) );
 		// }
-
+		$out->addModules( ['ext.hackatime'] );
 	}
 
 }
