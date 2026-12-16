@@ -1,5 +1,5 @@
 {
-	"name": "MediaWikiHackatime",
+	"name": "Hackatime",
 	"author": [
 		"HEofOttoman"
 	],
@@ -12,7 +12,7 @@
 		"MediaWiki": ">= 1.45.0"
 	},
 	"AutoloadNamespaces": {
-		"MediaWiki\\Extension\\MediaWikiHackatime\\": "src/"
+		"MediaWiki\\Extension\\Hackatime\\": "src/"
 	},
 	"config": {
 		"HackatimeAPIKey": {
@@ -25,23 +25,23 @@
 		}
 	},
 	"HookHandlers": {
-		"MediaWikiHackatimeHooks": {
-			"class": "MediaWiki\\Extension\\MediaWikiHackatime\\Hooks"
+		"HackatimeHooks": {
+			"class": "MediaWiki\\Extension\\Hackatime\\Hooks"
 		}
 	},
 	"Hooks": {
-		"GetPreferences":"MediaWikiHackatimeHooks",
-		"BeforePageDisplay": "MediaWikiHackatimeHooks"
+		"GetPreferences":"HackatimeHooks",
+		"BeforePageDisplay": "HackatimeHooks"
 	},
 	"MessagesDirs": {
-		"MediaWikiHackatime": [
+		"Hackatime": [
 			"i18n"
 		]
 	},
 	"ResourceModules": {
 		"ext.hackatime": {
 			"localBasePath": "resources/ext.hackatime",
-			"remoteExtPath": "MediaWikiHackatime/resources/ext.hackatime",
+			"remoteExtPath": "Hackatime/resources/ext.hackatime",
 			"dependencies": [
 				"mediawiki.user",
 				"user.options"

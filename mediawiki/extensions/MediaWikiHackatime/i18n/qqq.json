@@ -4,5 +4,8 @@
 			"HEofOttoman"
 		]
 	},
-	"hackatime-desc": "{{desc|name=Boilerplate|url=https://www.mediawiki.org/wiki/Extension:Boilerplate}}"
+	"hackatime-desc": "{{desc|name=Hackatime|url=https://www.mediawiki.org/wiki/Extension:Hackatime}}",
+	"prefs-hackatime": "This is the extension preferences tab name. Displays MediaWiki Hackatime as in en.json",
+	"hackatime-apikey-label": "Label of the input box for the user's Hackatime API key.",
+	"hackatime-showstatsonprofile-label": "Label for checkbox: Show user hackatime stats on your profile? Should allow a <hackatime user={{pagename}}> tag or something that you can manually style"
 }

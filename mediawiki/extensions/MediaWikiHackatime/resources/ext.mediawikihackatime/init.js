@@ -11,7 +11,7 @@ const HEARTBEAT_COOLDOWN_MS = 120_000 //| mw.config.get( 'wgHearbeatCooldownMs' 
 let statusBarItem; 
 
 // https://www.mediawiki.org/wiki/ResourceLoader/Core_modules#user.options
-const apiKey = mw.user.options.get( 'mediawikihackatime-apikey' );
+const apiKey = mw.user.options.get( 'hackatime-apikey' );
 
 const endpoint = `https://hackatime.hackclub.com/api/v1/users/current/heartbeats` //or something aka mw.config.get( 'wgHackatimeAPIEndpoint' )
 

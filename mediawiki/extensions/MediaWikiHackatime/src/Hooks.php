@@ -5,7 +5,7 @@
  * @file
  */
 
-namespace MediaWiki\Extension\MediaWikiHackatime;
+namespace MediaWiki\Extension\Hackatime;
 
 use MediaWiki\Hook\BeforePageDisplayHook;
 use MediaWiki\Html\Html;
@@ -29,19 +29,20 @@ class Hooks implements GetPreferencesHook {
 	// I will refer to https://www.mediawiki.org/wiki/Manual:Hooks/GetPreferences	
 	
 	public function onGetPreferences( $user, &$preferences ): void {
-		$extension_section = 'mediawikihackatime'; // must be lowercase
+		$extension_section = 'hackatime'; // must be lowercase
 		
-		$preferences_key = 'mediawikihackatime-apikey';
+		$preferences_key = 'hackatime-apikey';
 		$preferences[$preferences_key] = [
 			'type' => 'text',
-			'label-message' => 'mediawikihackatime-apikey-label',
+			// 'type' => 'password', // if I ever want to mask it
+			'label-message' => 'hackatime-apikey-label',
 			'section' => $extension_section
 		];
 
-		$preferences_key = 'mediawikihackatime-showstatsonprofile';
+		$preferences_key = 'hackatime-showstatsonprofile';
 		$preferences[$preferences_key] = [
 			'type' => 'toggle',
-			'label-message' => 'mediawikihackatime-showstatsonprofile-label',
+			'label-message' => 'hackatime-showstatsonprofile-label',
 			'section' => $extension_section
 		];
 
