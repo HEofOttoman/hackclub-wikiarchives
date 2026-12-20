@@ -16,11 +16,20 @@ class Hooks implements BeforePageDisplayHook {
 	public function onBeforePageDisplay( $out, $skin ): void {
 		$action = $out->getRequest()->getVal( 'action', 'view' );
 		// $config = $out->getConfig();
+		// if ( $this->getContext()->getActionName() === 'edit') {
+		if ( $action === 'edit') {
+			$out->addModules( ['ext.hackatime'] );
+			
+			$out->addHTML( Html::element( 
+				'p', 
+				[ /*'class' => 'hackatime-counter',*/ 'id' => 'hackatime-display', ], 
+				'Hackatime time thing counter: 0h 0m'
+			) );
+		}
 		// if ( $config->get( 'BoilerPlateVandalizeEachPage' ) ) {
 		// 	$out->addModules( 'oojs-ui-core' );
 		// 	$out->addHTML( Html::element( 'p', [], 'BoilerPlate was here' ) );
 		// }
-		$out->addModules( ['ext.hackatime'] );
 	}
 
 }
