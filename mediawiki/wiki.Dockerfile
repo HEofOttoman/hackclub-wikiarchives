@@ -10,7 +10,22 @@
 
 FROM mediawiki:1.46
 
-RUN apt-get update && apt-get install -y git && rm -rf /var/lib/apt/lists/*
+RUN apt-get update && apt-get install -y git unzip && rm -rf /var/lib/apt/lists/*
+
+COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
+# https://hub.docker.com/_/composer
+
+# RUN echo '' > /var/www/html
+# RUN cp composer.local.json-sample composer-local.json
+COPY composer.local.json /var/www/html/composer.local.json
+# docs add /w, but it's just an example supposedly
+# or multiline heredocs or something
+
+# RUN cp composer.local.json-sample composer.local.json
+# on builder or something
+RUN git clone --depth 1 https://github.com/edwardspec/mediawiki-aws-s3.git /var/www/html/extensions/AWS
+RUN composer update --no-dev --no-interaction --optimize-autoloader
+# works without path specified because it has default dir?
 
 RUN git clone https://github.com/StarCitizenTools/mediawiki-skins-Citizen.git \
     /var/www/html/skins/Citizen
@@ -24,6 +39,11 @@ RUN git clone --branch REL1_46 https://gerrit.wikimedia.org/r/mediawiki/extensio
 
 # needed for the specific trailing path pattern eg. extensions/OpenIDConnect
 # WORKDIR /var/www/html/extensions 
+WORKDIR /var/www/html/ 
+
+# https://www.mediawiki.org/wiki/Extension:Bucket Choose this or https://www.mediawiki.org/wiki/Extension:Cargo in the future. Bucket is still unstable
+# RUN git clone --depth 1 -b REL1_46 https://gerrit.wikimedia.org/r/mediawiki/extensions/Cargo Cargo
+# RUN git clone --depth 1 https://github.com/weirdgloop/mediawiki-extensions-Bucket.git Bucket
 
 # \ = multiline command (no need)
 RUN git clone --depth 1 -b REL1_46 https://gerrit.wikimedia.org/r/mediawiki/extensions/RSS extensions/RSS
@@ -36,11 +56,16 @@ RUN git clone --depth 1 https://github.com/kulttuuri/SlackNotifications.git exte
 
 # https://www.mediawiki.org/wiki/Extension:AWS
 # RUN git clone --depth 1 https://github.com/edwardspec/mediawiki-aws-s3.git AWS
-RUN git clone --depth 1 https://github.com/edwardspec/mediawiki-aws-s3.git extensions/AWS
 # I will need to install composer or something ruh roh
 
-RUN git clone --no-checkout --depth 1 https://github.com/HEofOttoman/hackclub-wikiarchives.git extensions/MediaWikiHackatime
-RUN git sparse-checkout set mediawiki/extensions/MediaWikiHackatime
-RUN git checkout
+# RUN git clone --no-checkout --depth 1 https://github.com/HEofOttoman/hackclub-wikiarchives.git extensions/Hackatime
+# RUN git -C extensions/Hackatime sparse-checkout set mediawiki/extensions/MediaWikiHackatime
+# RUN git -C extensions/Hackatime checkout
+RUN git clone --no-checkout --depth 1 https://github.com/HEofOttoman/hackclub-wikiarchives.git /tmp/Hackatime \
+    && git -C tmp/Hackatime sparse-checkout set mediawiki/extensions/MediaWikiHackatime \
+    && git -C tmp/Hackatime checkout \
+    && mv /tmp/Hackatime/mediawiki/extensions/MediaWikiHackatime extensions/Hackatime \
+    && rm -rf /tmp/Hackatime 
 
+    
     # git checkout REL1_46 \
