@@ -67,8 +67,8 @@ RUN git clone --depth 1 https://github.com/HEofOttoman/mediawiki-ExternalFileLin
 # RUN git -C extensions/Hackatime sparse-checkout set mediawiki/extensions/MediaWikiHackatime
 # RUN git -C extensions/Hackatime checkout
 RUN git clone --no-checkout --depth 1 https://github.com/HEofOttoman/hackclub-wikiarchives.git /tmp/Hackatime \
-    && git -C tmp/Hackatime sparse-checkout set mediawiki/extensions/MediaWikiHackatime \
-    && git -C tmp/Hackatime checkout \
+    && git -C /tmp/Hackatime sparse-checkout set mediawiki/extensions/MediaWikiHackatime \
+    && git -C /tmp/Hackatime checkout \
     && mv /tmp/Hackatime/mediawiki/extensions/MediaWikiHackatime extensions/Hackatime \
     && rm -rf /tmp/Hackatime 
 
