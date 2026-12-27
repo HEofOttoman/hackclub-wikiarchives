@@ -17,14 +17,14 @@ COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 
 # RUN echo '' > /var/www/html
 # RUN cp composer.local.json-sample composer-local.json
-COPY composer.local.json /var/www/html/composer.local.json
+# COPY composer.local.json /var/www/html/composer.local.json
 # docs add /w, but it's just an example supposedly
 # or multiline heredocs or something
 
 # RUN cp composer.local.json-sample composer.local.json
 # on builder or something
 RUN git clone --depth 1 https://github.com/edwardspec/mediawiki-aws-s3.git /var/www/html/extensions/AWS
-RUN composer update --no-dev --no-interaction --optimize-autoloader
+# RUN composer update --no-dev --no-interaction --optimize-autoloader
 # works without path specified because it has default dir?
 
 # https://github.com/StarCitizenTools/mediawiki-skins-Citizen/tree/REL1_43 latest is not compatible, this is the one for 1.46
