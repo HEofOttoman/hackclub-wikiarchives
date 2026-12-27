@@ -27,14 +27,15 @@ RUN git clone --depth 1 https://github.com/edwardspec/mediawiki-aws-s3.git /var/
 RUN composer update --no-dev --no-interaction --optimize-autoloader
 # works without path specified because it has default dir?
 
-RUN git clone https://github.com/StarCitizenTools/mediawiki-skins-Citizen.git \
+# https://github.com/StarCitizenTools/mediawiki-skins-Citizen/tree/REL1_43 latest is not compatible, this is the one for 1.46
+RUN git clone --depth 1 --branch REL1_43 https://github.com/StarCitizenTools/mediawiki-skins-Citizen.git  \
     /var/www/html/skins/Citizen
 
 # RUN git clone --depth 1 https://gerrit.wikimedia.org/r/mediawiki/extensions/MobileFrontend \
-RUN git clone https://gerrit.wikimedia.org/r/mediawiki/extensions/MobileFrontend --branch REL1_46 \
+RUN git clone --depth 1 --branch REL1_46 https://gerrit.wikimedia.org/r/mediawiki/extensions/MobileFrontend  \
     /var/www/html/extensions/MobileFrontend
 
-RUN git clone --branch REL1_46 https://gerrit.wikimedia.org/r/mediawiki/extensions/ExternalData \
+RUN git clone --depth 1 --branch REL1_46 https://gerrit.wikimedia.org/r/mediawiki/extensions/ExternalData \
     /var/www/html/extensions/ExternalData
 
 # needed for the specific trailing path pattern eg. extensions/OpenIDConnect
