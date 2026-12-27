@@ -54,6 +54,9 @@ RUN git clone --depth 1 -b REL1_46 https://gerrit.wikimedia.org/r/mediawiki/exte
 RUN git clone --depth 1 -b REL1_46 https://gerrit.wikimedia.org/r/mediawiki/extensions/NewUserMessage extensions/NewUserMessage
 
 RUN git clone --depth 1 https://github.com/kulttuuri/SlackNotifications.git extensions/SlackNotifications
+# RUN git clone --depth 1 https://github.com/Open-CSP/PageSync.git extensions/PageSync
+# possibly add https://www.mediawiki.org/wiki/Extension:PageSync to facilitate editing of Common.css, Common.js, and other interface-admin pages to repurpose the repo (https://github.com/hackclub-community/community-wiki-sources) and make it simpler and integrated
+# alternatively make bot script on github actions
 
 # https://www.mediawiki.org/wiki/Extension:AWS
 # RUN git clone --depth 1 https://github.com/edwardspec/mediawiki-aws-s3.git AWS
