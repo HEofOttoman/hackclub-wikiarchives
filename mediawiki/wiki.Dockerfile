@@ -58,11 +58,7 @@ RUN git clone --depth 1 https://github.com/kulttuuri/SlackNotifications.git exte
 # possibly add https://www.mediawiki.org/wiki/Extension:PageSync to facilitate editing of Common.css, Common.js, and other interface-admin pages to repurpose the repo (https://github.com/hackclub-community/community-wiki-sources) and make it simpler and integrated
 # alternatively make bot script on github actions
 
-# https://www.mediawiki.org/wiki/Extension:AWS
-# RUN git clone --depth 1 https://github.com/edwardspec/mediawiki-aws-s3.git AWS
-# I will need to install composer or something ruh roh
-
-RUN git clone --depth 1 https://github.com/HEofOttoman/mediawiki-ExternalFileLinks.git extensions/ExternalFilelinks
+RUN git clone --depth 1 https://github.com/HEofOttoman/mediawiki-ExternalFileLinks.git extensions/ExternalFileLinks
 # RUN git clone --no-checkout --depth 1 https://github.com/HEofOttoman/hackclub-wikiarchives.git extensions/Hackatime
 # RUN git -C extensions/Hackatime sparse-checkout set mediawiki/extensions/MediaWikiHackatime
 # RUN git -C extensions/Hackatime checkout
