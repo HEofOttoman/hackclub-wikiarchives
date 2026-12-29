@@ -1,0 +1,24 @@
+/* MediaWiki:Gadget-HCBReplay.css — styles for HCBReplay.js */
+.hcb-replay, #hcb-replay { margin: 1em 0; max-width: 100%; }
+.hcb-replay.hcbr-loading, #hcb-replay.hcbr-loading { padding: 2em; color: #54595d; text-align: center; }
+.hcbr-stage { position: relative; background: #141418; border-radius: 8px 8px 0 0; overflow: hidden; color: #fff;
+	font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; }
+.hcbr-stage canvas { display: block; }
+.hcbr-hud { position: absolute; top: 12px; left: 14px; pointer-events: none; text-shadow: 0 1px 3px #000; }
+.hcbr-hud strong { display: block; font-size: 1.35em; font-weight: 400; }
+.hcbr-hud span { display: block; margin-top: 4px; font-size: 0.85em; color: rgba( 255, 255, 255, 0.65 ); }
+.hcbr-news { position: absolute; top: 12px; right: 14px; margin: 0; padding: 0; list-style: none; text-align: right;
+	pointer-events: none; text-shadow: 0 1px 3px #000; max-width: 45%; }
+.hcbr-news li { margin: 0 0 4px; padding: 0; font-size: 1.05em; color: #fff; }
+.hcbr-controls { display: flex; align-items: center; gap: 8px; padding: 8px 10px; background: #1f1f26;
+	border-radius: 0 0 8px 8px; color: #fff; flex-wrap: wrap; }
+.hcbr-range { flex: 1 1 200px; min-width: 120px; accent-color: #D7BAFF; }
+.hcbr-btn { background: #2c2c36; color: #fff; border: 1px solid #44445a; border-radius: 4px; padding: 3px 10px;
+	cursor: pointer; font: inherit; font-size: 0.9em; }
+.hcbr-btn:hover { background: #3a3a49; }
+.hcbr-btn[aria-pressed="true"] { background: #D7BAFF; color: #141418; border-color: #D7BAFF; }
+.hcbr-play { min-width: 2.6em; }
+.hcbr-speeds { display: inline-flex; gap: 4px; }
+.hcbr-root:fullscreen { background: #141418; display: flex; flex-direction: column; justify-content: center; }
+.hcbr-root:fullscreen .hcbr-stage { height: calc( 100vh - 52px ) !important; }
+@media ( prefers-reduced-motion: reduce ) { .hcbr-stage { outline: 2px solid #44445a; } }
