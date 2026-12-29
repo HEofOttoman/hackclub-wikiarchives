@@ -10,7 +10,7 @@ namespace MediaWiki\Extension\Hackatime;
 use MediaWiki\Hook\BeforePageDisplayHook;
 use MediaWiki\Html\Html;
 
-class Hooks implements BeforePageDisplayHook {
+class Hooks implements BeforePageDisplayHook, GetPreferencesHook {
 //https://www.mediawiki.org/wiki/Manual:Hooks/BeforePageDisplay
 	/** @inheritDoc */
 	public function onBeforePageDisplay( $out, $skin ): void {
@@ -32,9 +32,9 @@ class Hooks implements BeforePageDisplayHook {
 		// }
 	}
 
-}
+// }
 
-class Hooks implements GetPreferencesHook {
+// class Hooks implements GetPreferencesHook {
 	// I will refer to https://www.mediawiki.org/wiki/Manual:Hooks/GetPreferences	
 	
 	public function onGetPreferences( $user, &$preferences ): void {
