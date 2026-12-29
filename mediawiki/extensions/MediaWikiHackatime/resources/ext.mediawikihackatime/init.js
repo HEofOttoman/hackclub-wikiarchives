@@ -22,7 +22,7 @@ const HEARTBEAT_COOLDOWN_MS = 120_000 //| mw.config.get( 'wgHearbeatCooldownMs' 
 
 // https://www.mediawiki.org/wiki/ResourceLoader/Core_modules#user.options
 const apiKey = mw.user.options.get( 'hackatime-apikey' );
-const endpoint = `https://hackatime.hackclub.com/api/v1/users/current/heartbeats` //or something aka mw.config.get( 'wgHackatimeAPIEndpoint' )
+const endpoint = `https://hackatime.hackclub.com/api/hackatime/v1/users/current/heartbeats` //or something aka mw.config.get( 'wgHackatimeAPIEndpoint' )
 
 // learning note! this is jquery, the jquery dom ready callback. making sure everything exists before looking for an item // functions like document.addEventListener('DOMContentLoaded', () => {    console.log("code here making sure everything is loaded")   });
 // not an iife (script ready immediate run that used to hide variables from public)
