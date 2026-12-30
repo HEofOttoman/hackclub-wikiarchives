@@ -149,3 +149,4 @@ dist
 
 *.xml 
 # testing things
+*/temp
