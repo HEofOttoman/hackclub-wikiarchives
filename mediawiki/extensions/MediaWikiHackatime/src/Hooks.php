@@ -8,6 +8,7 @@
 namespace MediaWiki\Extension\Hackatime;
 
 use MediaWiki\Hook\BeforePageDisplayHook;
+use MediaWiki\Hook\GetPreferencesHook;
 use MediaWiki\Html\Html;
 
 class Hooks implements BeforePageDisplayHook, GetPreferencesHook {
@@ -19,10 +20,10 @@ class Hooks implements BeforePageDisplayHook, GetPreferencesHook {
 		// if ( $this->getContext()->getActionName() === 'edit') {
 		if ( $action === 'edit') {
 			$out->addModules( ['ext.hackatime'] );
-			
-			$out->addHTML( Html::element( 
-				'p', 
-				[ /*'class' => 'hackatime-counter',*/ 'id' => 'hackatime-display', ], 
+
+			$out->addHTML( Html::element(
+				'p',
+				[ /*'class' => 'hackatime-counter',*/ 'id' => 'hackatime-display', ],
 				'Hackatime time thing counter: 0h 0m'
 			) );
 		}
@@ -35,11 +36,11 @@ class Hooks implements BeforePageDisplayHook, GetPreferencesHook {
 // }
 
 // class Hooks implements GetPreferencesHook {
-	// I will refer to https://www.mediawiki.org/wiki/Manual:Hooks/GetPreferences	
-	
+	// I will refer to https://www.mediawiki.org/wiki/Manual:Hooks/GetPreferences
+
 	public function onGetPreferences( $user, &$preferences ): void {
 		$extension_section = 'hackatime'; // must be lowercase
-		
+
 		$preferences_key = 'hackatime-apikey';
 		$preferences[$preferences_key] = [
 			'type' => 'text',
@@ -57,7 +58,7 @@ class Hooks implements BeforePageDisplayHook, GetPreferencesHook {
 
 		// $config = $out->getConfig();
 		// if ( $config->get( )) {
-			
+
 		// }
 
 	}
