@@ -19,7 +19,7 @@ class Hooks implements BeforePageDisplayHook, GetPreferencesHook {
 		// $config = $out->getConfig();
 		// if ( $this->getContext()->getActionName() === 'edit') {
 		// if ( $action === 'edit') {
-		if ( in_array( $action, [ 'edit', 'submit'], true) {
+		if ( in_array( $action, [ 'edit', 'submit'], true ) ) {
 			$out->addModules( ['ext.hackatime'] );
 
 			$out->addHTML( Html::element(
