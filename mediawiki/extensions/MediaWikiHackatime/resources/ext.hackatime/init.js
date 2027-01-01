@@ -21,7 +21,7 @@ let lastHeartbeatFile = '';
 
 const HEARTBEAT_COOLDOWN_MS = 120000; // 120_000 //| mw.config.get( 'wgHearbeatCooldownMs' );
 // let statusBarItem;
-// let timeCounter = document.getElementsByClassName("hackatime-counter");
+// let timeCounter = document.getElementsByClassName("hackatime-counter");e
 
 // https://www.mediawiki.org/wiki/ResourceLoader/Core_modules#user.options
 const apiKey = mw.user.options.get( 'hackatime-apikey' );
@@ -34,7 +34,7 @@ $( () => {
     const timeCounter = document.getElementById("hackatime-display");
 
     if (!textbox /*|| !apiKey*/) return;
-    const IDLE_MS = 30_000;
+    const IDLE_MS = 30000;
     let activeUntil = 0;
     let lastTick = performance.now();
     let activeMs = 0;
