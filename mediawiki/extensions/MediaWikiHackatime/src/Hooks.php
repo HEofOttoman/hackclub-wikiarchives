@@ -8,7 +8,7 @@
 namespace MediaWiki\Extension\Hackatime;
 
 use MediaWiki\Hook\BeforePageDisplayHook;
-use MediaWiki\Hook\GetPreferencesHook;
+use MediaWiki\Preferences\Hook\GetPreferencesHook;
 use MediaWiki\Html\Html;
 
 class Hooks implements BeforePageDisplayHook, GetPreferencesHook {
